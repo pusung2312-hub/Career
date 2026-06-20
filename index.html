@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>FC Career - Liga Top Eropa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ===== GLOBAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0B1A13;
+            color: #EDE8DA;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #root {
+            width: 100%;
+            max-width: 420px;
+            min-height: 100vh;
+            background: #0B1A13;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .font-score {
+            font-family: 'Teko', sans-serif;
+            letter-spacing: 0.02em;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&display=swap');
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.88);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        @keyframes slideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .anim-pop {
+            animation: popIn .32s ease-out;
+        }
+        .anim-slide {
+            animation: slideUp .28s ease-out;
+        }
+        .bg-panel {
+            background: #142C20;
+        }
+        .bg-panel2 {
+            background: #1B3A29;
+        }
+        .border-gold {
+            border-color: #E0A93B;
+        }
+        .text-gold {
+            color: #E0A93B;
+        }
+        .text-bone {
+            color: #EDE8DA;
+        }
+        .text-muted {
+            color: #8FA396;
+        }
+        .text-crimson {
+            color: #DD5142;
+        }
+        .text-emerald {
+            color: #46B57A;
+        }
+        .bg-gold {
+            background: #E0A93B;
+        }
+        .bg-crimson {
+            background: #DD5142;
+        }
+        .border-muted {
+            border-color: #2A4A36;
+        }
+        .rounded-xl {
+            border-radius: 12px;
+        }
+        .border {
+            border-width: 1px;
+            border-style: solid;
+        }
+        .shadow {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        .card {
+            background: #142C20;
+            border: 1px solid #2A4A36;
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .btn-primary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            background: #E0A93B;
+            color: #1A1303;
+            transition: transform 0.1s;
+        }
+        .btn-primary:active {
+            transform: scale(0.95);
+        }
+        .btn-primary:disabled {
+            opacity: 0.4;
+            cursor: default;
+            transform: none;
+        }
+        .btn-secondary {
+            background: #1B3A29;
+            color: #EDE8DA;
+            border: 1px solid #2A4A36;
+        }
+        .section-label {
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 11px;
+            color: #E0A93B;
+            margin-bottom: 8px;
+        }
+        .club-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: 700;
+            font-family: 'Teko', sans-serif;
+            color: #fff;
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            font-size: 15px;
+        }
+        .club-badge.small {
+            width: 24px;
+            height: 24px;
+            font-size: 10px;
+        }
+        .club-badge.large {
+            width: 50px;
+            height: 50px;
+            font-size: 21px;
+        }
+        .attr-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+        }
+        .attr-bar .label {
+            width: 76px;
+            font-size: 0.75rem;
+            color: #8FA396;
+            flex-shrink: 0;
+        }
+        .attr-bar .track {
+            flex: 1;
+            height: 6px;
+            background: #1B3A29;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .attr-bar .fill {
+            height: 100%;
+            background: #E0A93B;
+            border-radius: 999px;
+        }
+        .attr-bar .value {
+            width: 28px;
+            text-align: right;
+            font-family: 'Teko', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #EDE8DA;
+        }
+        .star-row {
+            display: flex;
+            gap: 2px;
+        }
+        .star-row i {
+            color: #8FA396;
+            font-size: 10px;
+        }
+        .star-row i.filled {
+            color: #E0A93B;
+        }
+        .app-header {
+            background: #142C20;
+            border-bottom: 1px solid #2A4A36;
+            padding: 16px 16px 12px;
+        }
+        .app-header .top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .app-header .info {
+            flex: 1;
+        }
+        .app-header .info .name {
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.2;
+            color: #EDE8DA;
+        }
+        .app-header .info .detail {
+            font-size: 0.75rem;
+            color: #8FA396;
+        }
+        .app-header .ovr {
+            text-align: right;
+        }
+        .app-header .ovr .num {
+            font-family: 'Teko', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+            color: #E0A93B;
+        }
+        .app-header .ovr .label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #8FA396;
+        }
+        .app-header .meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #8FA396;
+            margin-top: 8px;
+        }
+        .app-header .progress {
+            width: 100%;
+            height: 6px;
+            background: #1B3A29;
+            border-radius: 999px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        .app-header .progress .fill {
+            height: 100%;
+            background: #E0A93B;
+            border-radius: 999px;
+        }
+        .bottom-nav {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: #142C20;
+            border-top: 1px solid #2A4A36;
+            flex-shrink: 0;
+        }
+        .bottom-nav button {
+            background: none;
+            border: none;
+            color: #8FA396;
+            padding: 10px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            font-size: 10px;
+            cursor: pointer;
+            transition: color 0.1s;
+        }
+        .bottom-nav button.active {
+            color: #E0A93B;
+        }
+        .bottom-nav button i {
+            font-size: 18px;
+        }
+        .scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 8px;
+        }
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+        }
+        .modal-box {
+            width: 100%;
+            max-width: 360px;
+            background: #142C20;
+            border: 1px solid #2A4A36;
+            border-radius: 16px;
+            overflow: hidden;
+            animation: popIn .32s ease-out;
+        }
+        .modal-box .head {
+            background: #1B3A29;
+            padding: 16px;
+            text-align: center;
+        }
+        .modal-box .head .sub {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #8FA396;
+        }
+        .modal-box .head .score {
+            font-family: 'Teko', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #EDE8DA;
+            margin-top: 4px;
+        }
+        .modal-box .head .score span {
+            color: #8FA396;
+        }
+        .modal-box .body {
+            padding: 20px;
+        }
+        .modal-box .body .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        .modal-box .body .rating {
+            font-family: 'Teko', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        .modal-box .body .rating.good {
+            color: #46B57A;
+        }
+        .modal-box .body .rating.normal {
+            color: #EDE8DA;
+        }
+        .modal-box .body .stat {
+            display: flex;
+            gap: 16px;
+            font-size: 0.9rem;
+            color: #EDE8DA;
+        }
+        .modal-box .body .motm {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #E0A93B;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .modal-box .body .clean {
+            color: #46B57A;
+            font-size: 0.8rem;
+        }
+        .modal-box .body .msg {
+            font-size: 0.75rem;
+            color: #8FA396;
+            border-top: 1px solid #2A4A36;
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+        .season-end {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            background: #0B1A13;
+        }
+        .season-end .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .season-end .trophy-list {
+            width: 100%;
+            max-width: 300px;
+            margin-top: 24px;
+        }
+        .season-end .trophy-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #142C20;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            animation: slideUp .28s ease-out;
+        }
+        .transfer-screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #0B1A13;
+            padding: 20px 16px;
+        }
+        .transfer-screen .header {
+            margin-bottom: 16px;
+        }
+        .transfer-screen .header .sub {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #8FA396;
+        }
+        .transfer-screen .header h2 {
+            font-family: 'Teko', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #EDE8DA;
+        }
+        .transfer-screen .header p {
+            font-size: 0.9rem;
+            color: #8FA396;
+            margin-top: 4px;
+        }
+        .transfer-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #142C20;
+            border: 1px solid #2A4A36;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background 0.1s;
+            width: 100%;
+            text-align: left;
+        }
+        .transfer-option:active {
+            background: #1B3A29;
+        }
+        .transfer-option .info {
+            flex: 1;
+        }
+        .transfer-option .info .name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #EDE8DA;
+        }
+        .transfer-option .info .sub {
+            font-size: 0.75rem;
+            color: #8FA396;
+        }
+        .transfer-option .retire {
+            border-color: #DD5142;
+            background: #1B3A29;
+        }
+        .transfer-option .retire .info .name {
+            color: #DD5142;
+        }
+        .retired-screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            background: #0B1A13;
+        }
+        .retired-screen .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .retired-screen .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 280px;
+            margin-top: 20px;
+        }
+        .retired-screen .stats-grid .stat-card {
+            background: #142C20;
+            border: 1px solid #2A4A36;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+        .retired-screen .stats-grid .stat-card .num {
+            font-family: 'Teko', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #E0A93B;
+        }
+        .retired-screen .stats-grid .stat-card .label {
+            font-size: 10px;
+            color: #8FA396;
+        }
+        .setup-screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #0B1A13;
+            padding: 20px 16px 16px;
+        }
+        .setup-screen .hero {
+            margin-bottom: 16px;
+        }
+        .setup-screen .hero .sub {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #8FA396;
+        }
+        .setup-screen .hero h1 {
+            font-family: 'Teko', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #EDE8DA;
+            line-height: 1;
+        }
+        .setup-screen .hero h1 span {
+            color: #E0A93B;
+        }
+        .setup-screen .hero p {
+            font-size: 0.9rem;
+            color: #8FA396;
+            margin-top: 6px;
+        }
+        .setup-step {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 8px;
+        }
+        .setup-step .input-field {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #2A4A36;
+            padding: 8px 0;
+            font-size: 1rem;
+            color: #EDE8DA;
+            outline: none;
+        }
+        .setup-step .input-field::placeholder {
+            color: #5a7063;
+        }
+        .position-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        .position-grid .pos-btn {
+            background: #142C20;
+            border: 1px solid #2A4A36;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+        .position-grid .pos-btn.active {
+            background: #E0A93B;
+            border-color: #E0A93B;
+        }
+        .position-grid .pos-btn .code {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #EDE8DA;
+        }
+        .position-grid .pos-btn.active .code {
+            color: #1A1303;
+        }
+        .position-grid .pos-btn .desc {
+            font-size: 0.75rem;
+            color: #8FA396;
+        }
+        .position-grid .pos-btn.active .desc {
+            color: #3a2c08;
+        }
+        .league-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        .league-btn {
+            background: #142C20;
+            border: 1px solid #2A4A36;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+        .league-btn.active {
+            background: #1B3A29;
+            border-color: #E0A93B;
+        }
+        .league-btn .name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #EDE8DA;
+        }
+        .league-btn .country {
+            font-size: 0.7rem;
+            color: #8FA396;
+        }
+        .club-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #142C20;
+            border: 1px solid #2A4A36;
+            border-radius: 12px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.1s;
+            margin-bottom: 8px;
+        }
+        .club-option.active {
+            background: #1B3A29;
+            border-color: #E0A93B;
+        }
+        .club-option .info {
+            flex: 1;
+        }
+        .club-option .info .name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #EDE8DA;
+        }
+        .club-option .check {
+            color: #E0A93B;
+            font-size: 1.2rem;
+        }
+        .setup-footer {
+            display: flex;
+            gap: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #2A4A36;
+            margin-top: 8px;
+        }
+        .setup-footer .back {
+            background: #1B3A29;
+            color: #EDE8DA;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .setup-footer .next {
+            flex: 1;
+        }
+        .standings-table {
+            border: 1px solid #2A4A36;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .standings-table .header {
+            display: grid;
+            grid-template-columns: 24px 1fr 24px 24px 24px 32px 32px;
+            gap: 4px;
+            padding: 8px 12px;
+            background: #1B3A29;
+            color: #8FA396;
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .standings-table .row {
+            display: grid;
+            grid-template-columns: 24px 1fr 24px 24px 24px 32px 32px;
+            gap: 4px;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            border-top: 1px solid #2A4A36;
+            align-items: center;
+            background: #142C20;
+        }
+        .standings-table .row.highlight {
+            background: #1B3A29;
+        }
+        .standings-table .row .pos {
+            color: #8FA396;
+        }
+        .standings-table .row .club {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #EDE8DA;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .standings-table .row .stat {
+            text-align: center;
+            color: #8FA396;
+        }
+        .standings-table .row .pts {
+            text-align: center;
+            font-weight: 600;
+            color: #E0A93B;
+        }
+        .trophy-list-mini {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .trophy-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #1B3A29;
+            padding: 2px 10px 2px 6px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            color: #E0A93B;
+        }
+        @media (max-width: 420px) {
+            .standings-table .header,
+            .standings-table .row {
+                grid-template-columns: 20px 1fr 20px 20px 20px 28px 28px;
+                font-size: 0.7rem;
+                gap: 2px;
+                padding: 6px 8px;
+            }
+            .standings-table .row .club .club-badge {
+                width: 18px;
+                height: 18px;
+                font-size: 8px;
+            }
+        }
+        .flex-1 {
+            flex: 1;
+        }
+        .flex {
+            display: flex;
+        }
+        .items-center {
+            align-items: center;
+        }
+        .justify-between {
+            justify-content: space-between;
+        }
+        .gap-1 {
+            gap: 4px;
+        }
+        .gap-2 {
+            gap: 8px;
+        }
+        .gap-3 {
+            gap: 12px;
+        }
+        .gap-4 {
+            gap: 16px;
+        }
+        .space-y-2>*+* {
+            margin-top: 8px;
+        }
+        .space-y-3>*+* {
+            margin-top: 12px;
+        }
+        .space-y-4>*+* {
+            margin-top: 16px;
+        }
+        .w-full {
+            width: 100%;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-sm {
+            font-size: 0.875rem;
+        }
+        .text-xs {
+            font-size: 0.75rem;
+        }
+        .font-bold {
+            font-weight: 700;
+        }
+        .font-semibold {
+            font-weight: 600;
+        }
+        .truncate {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .shrink-0 {
+            flex-shrink: 0;
+        }
+        .mt-1 {
+            margin-top: 4px;
+        }
+        .mt-2 {
+            margin-top: 8px;
+        }
+        .mt-3 {
+            margin-top: 12px;
+        }
+        .mt-4 {
+            margin-top: 16px;
+        }
+        .mb-2 {
+            margin-bottom: 8px;
+        }
+        .py-1 {
+            padding-top: 4px;
+            padding-bottom: 4px;
+        }
+        .py-2 {
+            padding-top: 8px;
+            padding-bottom: 8px;
+        }
+        .px-3 {
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+        .px-4 {
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+        .px-5 {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script>
+        /* ==============================================================
+               DATA LIGA & KLUB ASLI
+               ============================================================== */
+        const LEAGUES = {
+            "Premier League": {
+                country: "Inggris",
+                clubs: [
+                    { name: "Manchester City", color: "#6CABDD" },
+                    { name: "Arsenal", color: "#EF0107" },
+                    { name: "Liverpool", color: "#C8102E" },
+                    { name: "Chelsea", color: "#034694" },
+                    { name: "Manchester United", color: "#DA291C" },
+                    { name: "Tottenham Hotspur", color: "#132257" },
+                    { name: "Newcastle United", color: "#241F20" },
+                    { name: "Aston Villa", color: "#95BFE5" },
+                    { name: "West Ham United", color: "#7A263A" },
+                    { name: "Brighton & Hove Albion", color: "#0057B8" }
+                ]
+            },
+            "La Liga": {
+                country: "Spanyol",
+                clubs: [
+                    { name: "Real Madrid", color: "#FEBE10" },
+                    { name: "Barcelona", color: "#A50044" },
+                    { name: "Atlético Madrid", color: "#CB2E2E" },
+                    { name: "Sevilla", color: "#DA291C" },
+                    { name: "Real Sociedad", color: "#2C5D9A" },
+                    { name: "Villarreal", color: "#F9C80E" },
+                    { name: "Athletic Bilbao", color: "#BA1A1A" },
+                    { name: "Girona", color: "#E30613" },
+                    { name: "Real Betis", color: "#0F7B3E" },
+                    { name: "Valencia", color: "#F9C80E" }
+                ]
+            },
+            "Bundesliga": {
+                country: "Jerman",
+                clubs: [
+                    { name: "Bayern München", color: "#DC052D" },
+                    { name: "Borussia Dortmund", color: "#FDE100" },
+                    { name: "RB Leipzig", color: "#E2001A" },
+                    { name: "Bayer Leverkusen", color: "#E32222" },
+                    { name: "Eintracht Frankfurt", color: "#004C9E" },
+                    { name: "VfL Wolfsburg", color: "#1E8449" },
+                    { name: "Borussia M'gladbach", color: "#1A5B3A" },
+                    { name: "VfB Stuttgart", color: "#E32222" },
+                    { name: "Hoffenheim", color: "#1F5B8F" },
+                    { name: "SC Freiburg", color: "#C7000D" }
+                ]
+            },
+            "Serie A": {
+                country: "Italia",
+                clubs: [
+                    { name: "Juventus", color: "#000000" },
+                    { name: "Inter Milan", color: "#0C3A6B" },
+                    { name: "AC Milan", color: "#E3000F" },
+                    { name: "Roma", color: "#B5001A" },
+                    { name: "Napoli", color: "#1A3D8C" },
+                    { name: "Lazio", color: "#1A3D8C" },
+                    { name: "Fiorentina", color: "#6C2D82" },
+                    { name: "Atalanta", color: "#0C3A6B" },
+                    { name: "Torino", color: "#9B1B30" },
+                    { name: "Bologna", color: "#0C3A6B" }
+                ]
+            },
+            "Ligue 1": {
+                country: "Prancis",
+                clubs: [
+                    { name: "Paris Saint-Germain", color: "#000000" },
+                    { name: "Olympique Marseille", color: "#1B4E9B" },
+                    { name: "Olympique Lyonnais", color: "#1B4E9B" },
+                    { name: "AS Monaco", color: "#E30613" },
+                    { name: "LOSC Lille", color: "#E30613" },
+                    { name: "OGC Nice", color: "#1B4E9B" },
+                    { name: "RC Lens", color: "#E30613" },
+                    { name: "Stade Rennais", color: "#000000" },
+                    { name: "FC Nantes", color: "#1B4E9B" },
+                    { name: "Montpellier HSC", color: "#1B4E9B" }
+                ]
+            }
+        };
+
+        const POSITIONS = ["GK", "CB", "LB", "RB", "CDM", "CM", "CAM", "LW", "RW", "ST"];
+        const POSITION_GROUP = { GK: "GK", CB: "DEF", LB: "DEF", RB: "DEF", CDM: "MID", CM: "MID", CAM: "MID", LW: "FWD",
+            RW: "FWD", ST: "FWD" };
+        const POSITION_LABEL = {
+            GK: "Kiper",
+            CB: "Bek Tengah",
+            LB: "Bek Kiri",
+            RB: "Bek Kanan",
+            CDM: "Gelandang Bertahan",
+            CM: "Gelandang Tengah",
+            CAM: "Gelandang Serang",
+            LW: "Sayap Kiri",
+            RW: "Sayap Kanan",
+            ST: "Penyerang",
+        };
+        const GROUP_LABEL = { GK: "Kiper", DEF: "Bek", MID: "Gelandang", FWD: "Penyerang" };
+        const WEIGHTS = {
+            GK: { pace: 0.05, shooting: 0.02, passing: 0.13, dribbling: 0.05, defending: 0.55, physical: 0.20 },
+            DEF: { pace: 0.15, shooting: 0.05, passing: 0.15, dribbling: 0.10, defending: 0.45, physical: 0.10 },
+            MID: { pace: 0.15, shooting: 0.15, passing: 0.25, dribbling: 0.20, defending: 0.15, physical: 0.10 },
+            FWD: { pace: 0.25, shooting: 0.35, passing: 0.10, dribbling: 0.20, defending: 0.05, physical: 0.05 },
+        };
+        const TOP_ATTRS = { GK: ["defending", "physical"], DEF: ["defending", "physical"], MID: ["passing", "dribbling"],
+            FWD: ["shooting", "pace"] };
+        const ATTR_KEYS = ["pace", "shooting", "passing", "dribbling", "defending", "physical"];
+        const ATTR_LABELS = { pace: "Kecepatan", shooting: "Tembakan", passing: "Umpan", dribbling: "Dribel",
+            defending: "Bertahan", physical: "Fisik" };
+        const ATTR_ICON = { pace: "fa-bolt", shooting: "fa-bullseye", passing: "fa-paper-plane", dribbling: "fa-random",
+            defending: "fa-shield-halved", physical: "fa-fire" };
+
+        const STORAGE_KEY = "fc-career-save-v1";
+
+        const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+        const round1 = (n) => Math.round(n * 10) / 10;
+        const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+        const randFloat = (min, max) => Math.random() * (max - min) + min;
+        const shuffle = (arr) => {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        };
+        const starsFor = (strength) => clamp(Math.round(strength / 20), 1, 5);
+        const fmtNum = (n) => Math.round(n).toLocaleString("id-ID");
+
+        function computeOverall(attrs, group) {
+            const w = WEIGHTS[group];
+            let s = 0;
+            for (const k of ATTR_KEYS) s += attrs[k] * w[k];
+            return Math.round(s);
+        }
+
+        function poissonRandom(lambda) {
+            const L = Math.exp(-lambda);
+            let k = 0,
+                p = 1;
+            do { k++;
+                p *= Math.random(); } while (p > L);
+            return k - 1;
+        }
+
+        function simulateScoreline(strA, strB) {
+            const diff = strA - strB;
+            const lamA = clamp(1.25 + diff / 42, 0.15, 4.2);
+            const lamB = clamp(1.25 - diff / 42, 0.15, 4.2);
+            return [poissonRandom(lamA), poissonRandom(lamB)];
+        }
+
+        function applyResult(h, a, gh, ga) {
+            h.played++;
+            a.played++;
+            h.gf += gh;
+            h.ga += ga;
+            a.gf += ga;
+            a.ga += gh;
+            if (gh > ga) { h.won++;
+                h.points += 3;
+                a.lost++; } else if (gh < ga) { a.won++;
+                a.points += 3;
+                h.lost++; } else { h.draw++;
+                a.draw++;
+                h.points += 1;
+                a.points += 1; }
+        }
+
+        function roundRobin(namesIn) {
+            let arr = [...namesIn];
+            const n = arr.length;
+            const rounds = [];
+            for (let r = 0; r < n - 1; r++) {
+                const roundMatches = [];
+                for (let i = 0; i < n / 2; i++) {
+                    const home = arr[i],
+                        away = arr[n - 1 - i];
+                    roundMatches.push(r % 2 === 0 ? [home, away] : [away, home]);
+                }
+                rounds.push(roundMatches);
+                const last = arr.pop();
+                arr.splice(1, 0, last);
+            }
+            const secondLeg = rounds.map((rnd) => rnd.map(([h, a]) => [a, h]));
+            return [...rounds, ...secondLeg];
+        }
+
+        function sortedClubs(clubs) {
+            return [...clubs].sort((a, b) => (b.points - a.points) || ((b.gf - b.ga) - (a.gf - a.ga)) || (b.gf - a.gf));
+        }
+
+        function generateLeague(clubPool) {
+            const pool = shuffle(clubPool).slice(0, 10);
+            return pool.map((c) => ({
+                name: c.name,
+                color: c.color,
+                strength: randInt(58, 86),
+                played: 0,
+                won: 0,
+                draw: 0,
+                lost: 0,
+                gf: 0,
+                ga: 0,
+                points: 0,
+                titles: 0,
+            }));
+        }
+
+        function generatePlayer(name, nation, position) {
+            const group = POSITION_GROUP[position];
+            const top = TOP_ATTRS[group];
+            const potential = Math.random() < 0.08 ? randInt(91, 97) : randInt(62, 90);
+            const attributes = {};
+            const attrCaps = {};
+            ATTR_KEYS.forEach((k) => {
+                let base = potential - randInt(14, 28);
+                if (top.includes(k)) base += randInt(6, 14);
+                attributes[k] = clamp(base, 28, 94);
+                attrCaps[k] = clamp(potential + randInt(-4, 6) + (top.includes(k) ? 4 : 0), 40, 99);
+            });
+            const overall = computeOverall(attributes, group);
+            const wage = Math.round(overall * overall * 0.8 + randInt(0, 150));
+            const value = Math.round(overall * overall * 1.4);
+            return {
+                name,
+                nation,
+                position,
+                group,
+                age: 17,
+                attributes,
+                attrCaps,
+                potential,
+                overall,
+                fitness: 100,
+                contractYearsLeft: 3,
+                wage,
+                value,
+                club: null,
+                careerStats: { apps: 0, goals: 0, assists: 0, motm: 0, ratingSum: 0 },
+                seasonStats: { apps: 0, goals: 0, assists: 0, motm: 0, ratingSum: 0 },
+                trophies: [],
+                transferHistory: [],
+            };
+        }
+
+        function resolveWeek(state, trainingChoice) {
+            const prevPlayer = state.player;
+            const player = { ...prevPlayer, attributes: { ...prevPlayer.attributes } };
+            const clubs = state.league.clubs.map((c) => ({ ...c }));
+            const round = state.league.fixtures[state.week - 1];
+            const byName = (n) => clubs.find((c) => c.name === n);
+
+            let trainingMsg = "";
+            player.fitness = clamp(player.fitness + 15, 0, 100);
+            if (trainingChoice === "rest") {
+                player.fitness = clamp(player.fitness + 25, 0, 100);
+                trainingMsg = "Beristirahat penuh minggu ini.";
+            } else if (trainingChoice) {
+                const cap = player.attrCaps[trainingChoice];
+                const cur = player.attributes[trainingChoice];
+                const ageFactor = player.age < 23 ? 1.3 : player.age < 28 ? 1.05 : player.age < 32 ? 0.7 : 0.35;
+                const headroom = Math.max(cap - cur, 0);
+                const gain = headroom <= 0 ? 0 : Math.min(headroom, round1(randFloat(0.3, 0.9) * ageFactor));
+                player.attributes[trainingChoice] = round1(cur + gain);
+                player.fitness = clamp(player.fitness - 8, 0, 100);
+                trainingMsg = gain > 0 ?
+                    `Latihan ${ATTR_LABELS[trainingChoice]} +${gain.toFixed(1)}` :
+                    `Latihan ${ATTR_LABELS[trainingChoice]} (sudah dekat batas potensi)`;
+            } else {
+                trainingMsg = "Tidak ada latihan khusus minggu ini.";
+            }
+
+            const report = {
+                opponent: "",
+                isHome: true,
+                golUser: 0,
+                golOpp: 0,
+                goals: 0,
+                assists: 0,
+                rating: 0,
+                motm: false,
+                injured: false,
+                trainingMsg,
+                clean: false,
+            };
+
+            round.forEach(([home, away]) => {
+                const homeClub = byName(home),
+                    awayClub = byName(away);
+                const isUserMatch = home === player.club || away === player.club;
+                let homeBonus = 0,
+                    awayBonus = 0,
+                    userInjured = false;
+                if (isUserMatch) {
+                    const meIsHome = home === player.club;
+                    if (player.fitness < 25 && Math.random() < 0.15) {
+                        userInjured = true;
+                        if (meIsHome) homeBonus = -4;
+                        else awayBonus = -4;
+                    } else {
+                        const bonus = clamp((player.overall - 70) / 8, -2, 4);
+                        if (meIsHome) homeBonus = bonus;
+                        else awayBonus = bonus;
+                    }
+                }
+                const [golHome, golAway] = simulateScoreline(homeClub.strength + homeBonus, awayClub.strength + awayBonus);
+                applyResult(homeClub, awayClub, golHome, golAway);
+                if (isUserMatch) {
+                    const meIsHome = home === player.club;
+                    report.isHome = meIsHome;
+                    report.opponent = meIsHome ? awayClub.name : homeClub.name;
+                    report.golUser = meIsHome ? golHome : golAway;
+                    report.golOpp = meIsHome ? golAway : golHome;
+                    report.injured = userInjured;
+                }
+            });
+
+            if (report.injured) {
+                player.fitness = clamp(player.fitness + 30, 0, 100);
+            } else {
+                const group = player.group;
+                const shootFactor = player.attributes.shooting / 100;
+                const passFactor = player.attributes.passing / 100;
+                const dribFactor = player.attributes.dribbling / 100;
+                let myGoals = 0,
+                    myAssists = 0;
+                if (group === "FWD" || group === "MID") {
+                    const scoreProb = group === "FWD" ? 0.18 + shootFactor * 0.32 : 0.08 + shootFactor * 0.18;
+                    const assistProb = 0.14 + passFactor * 0.22 + dribFactor * 0.05;
+                    for (let i = 0; i < report.golUser; i++) {
+                        const roll = Math.random();
+                        if (roll < scoreProb) myGoals++;
+                        else if (roll < scoreProb + assistProb) myAssists++;
+                    }
+                } else {
+                    if (report.golUser > 0 && Math.random() < 0.06) myGoals++;
+                    if (report.golUser > 0 && Math.random() < 0.10) myAssists++;
+                }
+                report.goals = myGoals;
+                report.assists = myAssists;
+                report.clean = report.golOpp === 0;
+                let rating = 6.0 + myGoals * 0.8 + myAssists * 0.5 +
+                    ((report.clean && (group === "DEF" || group === "GK")) ? 0.7 : 0) +
+                    (report.golOpp >= 3 ? -0.4 : 0) +
+                    randFloat(-0.35, 0.35);
+                rating = clamp(round1(rating), 3.2, 10);
+                report.rating = rating;
+                report.motm = rating >= 7.8 && Math.random() < 0.55;
+
+                player.careerStats = {
+                    apps: player.careerStats.apps + 1,
+                    goals: player.careerStats.goals + myGoals,
+                    assists: player.careerStats.assists + myAssists,
+                    motm: player.careerStats.motm + (report.motm ? 1 : 0),
+                    ratingSum: player.careerStats.ratingSum + rating,
+                };
+                player.seasonStats = {
+                    apps: player.seasonStats.apps + 1,
+                    goals: player.seasonStats.goals + myGoals,
+                    assists: player.seasonStats.assists + myAssists,
+                    motm: player.seasonStats.motm + (report.motm ? 1 : 0),
+                    ratingSum: player.seasonStats.ratingSum + rating,
+                };
+                player.fitness = clamp(player.fitness - 22, 0, 100);
+            }
+            player.overall = computeOverall(player.attributes, player.group);
+
+            const newState = { ...state, player, league: { ...state.league, clubs }, week: state.week + 1 };
+            return { newState, report };
+        }
+
+        function buildSeasonSummary(state) {
+            const clubs = sortedClubs(state.league.clubs);
+            const rank = clubs.findIndex((c) => c.name === state.player.club) + 1;
+            const champion = clubs[0];
+            const ss = state.player.seasonStats;
+            const avgRating = ss.apps ? ss.ratingSum / ss.apps : 0;
+            const rivalScorers = Array.from({ length: 5 }, () => randInt(9, 27));
+            const maxRival = Math.max(...rivalScorers);
+            const isTopScorer = ss.goals > 0 && ss.goals >= maxRival;
+            const isChampion = rank === 1;
+            const isPOTS = avgRating >= 7.3 && ss.apps >= 12;
+            const trophies = [];
+            if (isChampion) trophies.push(`Juara Liga — Musim ${state.season}`);
+            if (isTopScorer) trophies.push(`Sepatu Emas — Musim ${state.season}`);
+            if (isPOTS) trophies.push(`Pemain Terbaik Klub — Musim ${state.season}`);
+            return {
+                rank,
+                totalClubs: clubs.length,
+                champion: champion.name,
+                avgRating: round1(avgRating),
+                trophies,
+                isChampion,
+                isTopScorer,
+                isPOTS,
+                seasonStats: ss,
+                clubPlayedFor: state.player.club,
+                tableSnapshot: clubs,
+            };
+        }
+
+        function buildTransferOffers(state, summary) {
+            const myClubObj = state.league.clubs.find((c) => c.name === state.player.club);
+            const performing = summary.avgRating >= 7.2 || summary.seasonStats.goals >= 12 || summary.isChampion;
+            let candidates = state.league.clubs.filter((c) =>
+                c.name !== state.player.club &&
+                (performing ? c.strength <= myClubObj.strength + 16 : c.strength <= myClubObj.strength + 6) &&
+                c.strength >= myClubObj.strength - 12
+            );
+            if (!candidates.length) candidates = state.league.clubs.filter((c) => c.name !== state.player.club);
+            const picks = shuffle(candidates).slice(0, Math.min(3, Math.max(1, candidates.length)));
+            return picks.map((c) => ({
+                name: c.name,
+                color: c.color,
+                strength: c.strength,
+                wage: Math.round(c.strength * state.player.overall * 0.85 + randInt(0, 150)),
+                years: randInt(2, 4),
+            }));
+        }
+
+        function applyOffSeasonChoice(state, summary, choice) {
+            let player = { ...state.player, attributes: { ...state.player.attributes } };
+            if (choice === "retire") {
+                return { ...state, phase: "retired" };
+            }
+            if (choice === "stay") {
+                player.wage = Math.round(player.wage * 1.08) + randInt(0, 30);
+                player.contractYearsLeft = randInt(2, 3);
+            } else {
+                player.club = choice.name;
+                player.wage = choice.wage;
+                player.contractYearsLeft = choice.years;
+                player.transferHistory = [...player.transferHistory, { season: state.season, to: choice.name }];
+            }
+            player.age += 1;
+            if (player.age >= 30) {
+                ["pace", "physical"].forEach((k) => {
+                    player.attributes[k] = clamp(round1(player.attributes[k] - randFloat(0.5, 2)), 20, 99);
+                });
+            }
+            if (player.age >= 34) {
+                ["shooting", "passing", "dribbling", "defending"].forEach((k) => {
+                    player.attributes[k] = clamp(round1(player.attributes[k] - randFloat(0.2, 1)), 20, 99);
+                });
+            }
+            player.overall = computeOverall(player.attributes, player.group);
+            player.trophies = [...player.trophies, ...summary.trophies];
+
+            const historyEntry = {
+                season: state.season,
+                club: summary.clubPlayedFor,
+                rank: summary.rank,
+                totalClubs: summary.totalClubs,
+                apps: summary.seasonStats.apps,
+                goals: summary.seasonStats.goals,
+                assists: summary.seasonStats.assists,
+                avgRating: summary.avgRating,
+                trophies: summary.trophies,
+            };
+
+            const clubs = state.league.clubs.map((c) => ({
+                ...c,
+                played: 0,
+                won: 0,
+                draw: 0,
+                lost: 0,
+                gf: 0,
+                ga: 0,
+                points: 0,
+                strength: clamp(c.strength + randInt(-3, 3), 50, 93),
+            }));
+            const fixtures = roundRobin(clubs.map((c) => c.name));
+            player.seasonStats = { apps: 0, goals: 0, assists: 0, motm: 0, ratingSum: 0 };
+
+            return {
+                ...state,
+                player,
+                league: { clubs, fixtures },
+                season: state.season + 1,
+                week: 1,
+                phase: "season",
+                history: [...state.history, historyEntry],
+                pendingSummary: null,
+                pendingOffers: null,
+            };
+        }
+
+        /* ==============================================================
+               STORAGE
+               ============================================================== */
+        function loadGame() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) { return null; }
+        }
+
+        function saveGame(state) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        function clearGame() {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        }
+
+        /* ==============================================================
+               STATE & RENDER
+               ============================================================== */
+        let appState = null;
+        let selectedTraining = null;
+        let resetArmed = false;
+        let activeTab = "dashboard";
+        // Setup state
+        let setupState = {
+            step: 1,
+            name: "",
+            nation: "Indonesia",
+            position: null,
+            league: null,
+            clubName: null,
+        };
+
+        function setState(newState) {
+            appState = newState;
+            if (appState && appState.phase !== "setup") {
+                saveGame(appState);
+            }
+            renderApp();
+        }
+
+        function renderApp() {
+            const root = document.getElementById('root');
+            if (!appState) {
+                root.innerHTML = renderSetup();
+                attachSetupEvents();
+                return;
+            }
+            if (appState.phase === "seasonEnd") {
+                root.innerHTML = renderSeasonEnd(appState);
+                attachSeasonEndEvents();
+                return;
+            }
+            if (appState.phase === "transferWindow") {
+                root.innerHTML = renderTransferWindow(appState);
+                attachTransferEvents();
+                return;
+            }
+            if (appState.phase === "retired") {
+                root.innerHTML = renderRetired(appState);
+                attachRetiredEvents();
+                return;
+            }
+            // season
+            root.innerHTML = renderMain(appState);
+            attachMainEvents();
+            if (appState.pendingReport) {
+                root.innerHTML += renderModal(appState.pendingReport);
+                attachModalEvents();
+            }
+        }
+
+        /* ==============================================================
+               RENDER FUNCTIONS (HTML string)
+               ============================================================== */
+        function renderSetup() {
+            const s = setupState;
+            const step = s.step;
+
+            let stepHtml = "";
+            if (step === 1) {
+                stepHtml = `
+                    <div class="card">
+                        <div class="section-label">Nama Pemain</div>
+                        <input id="setup-name" class="input-field" placeholder="Contoh: Rangga Pratama" value="${s.name}" />
+                    </div>
+                    <div class="card">
+                        <div class="section-label">Asal Negara</div>
+                        <input id="setup-nation" class="input-field" placeholder="Contoh: Indonesia" value="${s.nation}" />
+                    </div>
+                `;
+            } else if (step === 2) {
+                stepHtml = `
+                    <div class="section-label">Pilih Posisi</div>
+                    <div class="position-grid">
+                        ${POSITIONS.map(p => `
+                            <div class="pos-btn ${s.position === p ? 'active' : ''}" data-pos="${p}">
+                                <div class="code">${p}</div>
+                                <div class="desc">${POSITION_LABEL[p]}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (step === 3) {
+                stepHtml = `
+                    <div class="section-label">Pilih Liga</div>
+                    <div class="league-grid">
+                        ${Object.keys(LEAGUES).map(name => `
+                            <div class="league-btn ${s.league === name ? 'active' : ''}" data-league="${name}">
+                                <div class="name">${name}</div>
+                                <div class="country">${LEAGUES[name].country}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (step === 4) {
+                const clubs = s.league ? LEAGUES[s.league].clubs : [];
+                stepHtml = `
+                    <div class="section-label">Pilih Klub Awal (${s.league || ''})</div>
+                    ${clubs.map(c => `
+                        <div class="club-option ${s.clubName === c.name ? 'active' : ''}" data-club="${c.name}">
+                            <div class="club-badge" style="background:${c.color}">${c.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase()}</div>
+                            <div class="info">
+                                <div class="name">${c.name}</div>
+                                <div class="star-row">${Array.from({length:5},(_,i)=>`<i class="fas fa-star ${i<starsFor(randInt(58,86))?'filled':''}"></i>`).join('')}</div>
+                            </div>
+                            ${s.clubName === c.name ? '<i class="fas fa-check-circle check"></i>' : ''}
+                        </div>
+                    `).join('')}
+                `;
+            }
+
+            const canNext1 = s.name.trim().length > 0;
+            const canNext2 = !!s.position;
+            const canNext3 = !!s.league;
+            const canStart = !!s.clubName;
+
+            let footerButtons = "";
+            if (step > 1) {
+                footerButtons += `<button class="back" id="setup-back">Kembali</button>`;
+            }
+            if (step < 4) {
+                let disabled = false;
+                if (step === 1) disabled = !canNext1;
+                else if (step === 2) disabled = !canNext2;
+                else if (step === 3) disabled = !canNext3;
+                footerButtons += `
+                    <div class="next">
+                        <button class="btn-primary" id="setup-next" ${disabled?'disabled':''}>
+                            Lanjut <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                `;
+            } else {
+                footerButtons += `
+                    <div class="next">
+                        <button class="btn-primary" id="setup-start" ${!canStart?'disabled':''}>
+                            <i class="fas fa-sparkles"></i> Mulai Karier
+                        </button>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="setup-screen">
+                    <div class="hero">
+                        <div class="sub">Mode Karier</div>
+                        <h1>BANGUN <span>KARIRMU</span></h1>
+                        <p>Pilih liga top Eropa, mulai dari pemain muda 17 tahun, raih trofi.</p>
+                    </div>
+                    <div class="setup-step anim-slide">
+                        ${stepHtml}
+                    </div>
+                    <div class="setup-footer">
+                        ${footerButtons}
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachSetupEvents() {
+            const nameInput = document.getElementById('setup-name');
+            const nationInput = document.getElementById('setup-nation');
+
+            if (nameInput) {
+                nameInput.addEventListener('input', (e) => {
+                    setupState.name = e.target.value;
+                    renderApp(); // <-- PERBAIKAN: langsung update UI
+                });
+            }
+            if (nationInput) {
+                nationInput.addEventListener('input', (e) => {
+                    setupState.nation = e.target.value;
+                    renderApp();
+                });
+            }
+
+            // Posisi
+            document.querySelectorAll('.pos-btn').forEach(el => {
+                el.addEventListener('click', () => {
+                    setupState.position = el.dataset.pos;
+                    renderApp();
+                });
+            });
+
+            // Liga
+            document.querySelectorAll('.league-btn').forEach(el => {
+                el.addEventListener('click', () => {
+                    setupState.league = el.dataset.league;
+                    setupState.clubName = null;
+                    renderApp();
+                });
+            });
+
+            // Klub
+            document.querySelectorAll('.club-option').forEach(el => {
+                el.addEventListener('click', () => {
+                    setupState.clubName = el.dataset.club;
+                    renderApp();
+                });
+            });
+
+            // Back
+            const backBtn = document.getElementById('setup-back');
+            if (backBtn) {
+                backBtn.addEventListener('click', () => {
+                    setupState.step--;
+                    renderApp();
+                });
+            }
+
+            // Next
+            const nextBtn = document.getElementById('setup-next');
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    setupState.step++;
+                    renderApp();
+                });
+            }
+
+            // Start
+            const startBtn = document.getElementById('setup-start');
+            if (startBtn) {
+                startBtn.addEventListener('click', () => {
+                    const s = setupState;
+                    const player = generatePlayer(s.name.trim(), s.nation.trim() || "Tanpa Negara", s.position);
+                    player.club = s.clubName;
+                    const clubPool = LEAGUES[s.league].clubs;
+                    const clubs = generateLeague(clubPool);
+                    // pastikan klub yang dipilih ada
+                    const selectedClub = clubs.find(c => c.name === s.clubName);
+                    if (!selectedClub) {
+                        const original = clubPool.find(c => c.name === s.clubName);
+                        clubs.push({
+                            name: original.name,
+                            color: original.color,
+                            strength: randInt(58, 86),
+                            played: 0,
+                            won: 0,
+                            draw: 0,
+                            lost: 0,
+                            gf: 0,
+                            ga: 0,
+                            points: 0,
+                            titles: 0,
+                        });
+                    }
+                    while (clubs.length > 10) clubs.pop();
+                    const fixtures = roundRobin(clubs.map(c => c.name));
+                    const newState = {
+                        phase: "season",
+                        season: 1,
+                        week: 1,
+                        player,
+                        league: { clubs, fixtures },
+                        history: [],
+                        pendingReport: null,
+                        pendingSummary: null,
+                        pendingOffers: null,
+                        leagueName: s.league,
+                    };
+                    setState(newState);
+                    activeTab = "dashboard";
+                });
+            }
+        }
+
+        // === MAIN SEASON RENDER ===
+        function renderMain(state) {
+            const p = state.player;
+            const club = state.league.clubs.find(c => c.name === p.club);
+            const round = state.league.fixtures[state.week - 1];
+            const myMatch = round.find(([h, a]) => h === p.club || a === p.club);
+            const meIsHome = myMatch[0] === p.club;
+            const oppName = meIsHome ? myMatch[1] : myMatch[0];
+            const oppClub = state.league.clubs.find(c => c.name === oppName);
+
+            const headerHtml = `
+                <div class="app-header">
+                    <div class="top">
+                        <div class="club-badge" style="background:${club.color}">${club.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase()}</div>
+                        <div class="info">
+                            <div class="name">${p.name}</div>
+                            <div class="detail">${club.name} • ${POSITION_LABEL[p.position]} • ${p.age} th • ${state.leagueName || ''}</div>
+                        </div>
+                        <div class="ovr">
+                            <div class="num">${p.overall}</div>
+                            <div class="label">OVR</div>
+                        </div>
+                    </div>
+                    <div class="meta">
+                        <span>Musim ${state.season} • Pekan ${Math.min(state.week,18)}/18</span>
+                        <span><i class="fas fa-heart" style="color:${p.fitness<30?'#DD5142':'#46B57A'}"></i> Kebugaran ${Math.round(p.fitness)}%</span>
+                    </div>
+                    <div class="progress"><div class="fill" style="width:${(Math.min(state.week,18)/18)*100}%"></div></div>
+                </div>
+            `;
+
+            let tabContent = "";
+            if (activeTab === "dashboard") {
+                tabContent = `
+                    <div class="space-y-4">
+                        <div class="card">
+                            <div class="section-label">Pertandingan Berikutnya</div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2 flex-1">
+                                    <div class="club-badge" style="background:${club.color}">${club.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase()}</div>
+                                    <span class="text-xs text-muted">${meIsHome ? 'KANDANG' : 'TANDANG'}</span>
+                                </div>
+                                <span class="font-score text-lg font-semibold px-2 text-muted">VS</span>
+                                <div class="flex items-center gap-2 flex-1 justify-end">
+                                    <span class="text-xs text-muted">${oppClub.strength} OVR tim</span>
+                                    <div class="club-badge" style="background:${oppClub.color}">${oppClub.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase()}</div>
+                                </div>
+                            </div>
+                            <div class="text-center text-sm mt-3 font-medium text-bone">${oppClub.name}</div>
+                        </div>
+
+                        <div class="card">
+                            <div class="section-label">Latihan Pekan Ini</div>
+                            <div class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+                                ${ATTR_KEYS.map(k => `
+                                    <button class="train-btn" data-attr="${k}" style="background:${selectedTraining===k?'#E0A93B':'#1B3A29'};border:1px solid ${selectedTraining===k?'#E0A93B':'#2A4A36'};border-radius:8px;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:${selectedTraining===k?'#1A1303':'#EDE8DA'};">
+                                        <i class="fas ${ATTR_ICON[k]}"></i>
+                                        <span style="font-size:10px;">${ATTR_LABELS[k]}</span>
+                                    </button>
+                                `).join('')}
+                                <button class="train-btn" data-attr="rest" style="grid-column:span 3;background:${selectedTraining==='rest'?'#46B57A':'#1B3A29'};border:1px solid ${selectedTraining==='rest'?'#46B57A':'#2A4A36'};border-radius:8px;padding:10px 0;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:${selectedTraining==='rest'?'#0a1f12':'#EDE8DA'};">
+                                    <i class="fas fa-heart"></i>
+                                    <span style="font-size:10px;">Istirahat (pulihkan kebugaran)</span>
+                                </button>
+                            </div>
+                            ${p.fitness < 25 ? `<div class="flex items-center gap-1.5 mt-3 text-xs text-crimson"><i class="fas fa-exclamation-triangle"></i> Kebugaran rendah — risiko absen akibat kelelahan.</div>` : ''}
+                        </div>
+
+                        <button class="btn-primary" id="play-match"><i class="fas fa-chevron-right"></i> Mainkan Pertandingan</button>
+                    </div>
+                `;
+            } else if (activeTab === "profile") {
+                const cs = p.careerStats;
+                const avg = cs.apps ? round1(cs.ratingSum / cs.apps) : 0;
+                tabContent = `
+                    <div class="space-y-4">
+                        <div class="card">
+                            <div class="flex items-center gap-3">
+                                <div class="club-badge large" style="background:${club.color}">${club.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase()}</div>
+                                <div class="flex-1">
+                                    <div class="text-lg font-semibold text-bone">${p.name}</div>
+                                    <div class="text-xs text-muted">${p.nation} • ${POSITION_LABEL[p.position]} • ${p.age} tahun • ${state.leagueName || ''}</div>
+                                </div>
+                                <div class="font-score text-3xl font-bold text-gold">${p.overall}</div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 mt-4 text-center" style="grid-template-columns:repeat(3,1fr);">
+                                <div><div class="text-sm font-semibold text-bone">${fmtNum(p.value)}K</div><div style="font-size:10px;color:#8FA396;">Nilai Pasar</div></div>
+                                <div><div class="text-sm font-semibold text-bone">${fmtNum(p.wage)}K</div><div style="font-size:10px;color:#8FA396;">Gaji/Pekan</div></div>
+                                <div><div class="text-sm font-semibold text-bone">${p.contractYearsLeft} th</div><div style="font-size:10px;color:#8FA396;">Sisa Kontrak</div></div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="section-label">Atribut</div>
+                            ${ATTR_KEYS.map(k => `
+                                <div class="attr-bar">
+                                    <i class="fas ${ATTR_ICON[k]}" style="color:#E0A93B;width:16px;"></i>
+                                    <span class="label">${ATTR_LABELS[k]}</span>
+                                    <div class="track"><div class="fill" style="width:${p.attributes[k]}%"></div></div>
+                                    <span class="value">${Math.round(p.attributes[k])}</span>
+                                </div>
+                            `).join('')}
+                            <div class="mt-2 text-muted" style="font-size:11px;">Potensi tertinggi: ${p.potential}</div>
+                        </div>
+
+                        <div class="card">
+                            <div class="section-label">Statistik Karier</div>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:0.9rem;">
+                                <div class="flex justify-between"><span class="text-muted">Penampilan</span><span class="text-bone">${cs.apps}</span></div>
+                                <div class="flex justify-between"><span class="text-muted">Gol</span><span class="text-bone">${cs.goals}</span></div>
+                                <div class="flex justify-between"><span class="text-muted">Assist</span><span class="text-bone">${cs.assists}</span></div>
+                                <div class="flex justify-between"><span class="text-muted">Rating Rata-rata</span><span class="text-bone">${avg || '-'}</span></div>
+                                <div class="flex justify-between"><span class="text-muted">Man of the Match</span><span class="text-bone">${cs.motm}</span></div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="section-label">Lemari Trofi</div>
+                            ${p.trophies.length === 0 ? '<div class="text-sm text-muted">Belum ada trofi. Terus bermain!</div>' :
+                                `<div class="trophy-list-mini">${p.trophies.map(t => `<span class="trophy-tag"><i class="fas fa-trophy"></i> ${t}</span>`).join('')}</div>`
+                            }
+                        </div>
+
+                        <button id="reset-career" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:10px;font-size:0.75rem;font-weight:500;border:1px solid ${resetArmed?'#DD5142':'#2A4A36'};background:transparent;color:${resetArmed?'#DD5142':'#8FA396'};cursor:pointer;">
+                            <i class="fas fa-undo"></i> ${resetArmed ? 'Yakin? Ketuk lagi untuk hapus karier' : 'Hapus & Mulai Karier Baru'}
+                        </button>
+                    </div>
+                `;
+            } else if (activeTab === "table") {
+                const sorted = sortedClubs(state.league.clubs);
+                tabContent = `
+                    <div class="space-y-3">
+                        <div class="standings-table">
+                            <div class="header">
+                                <span>#</span><span>Klub</span><span class="text-center">M</span><span class="text-center">S</span><span class="text-center">K</span><span class="text-center">SG</span><span class="text-center">Pts</span>
+                            </div>
+                            ${sorted.map((c,i) => `
+                                <div class="row ${c.name === p.club ? 'highlight' : ''}">
+                                    <span class="pos">${i+1}</span>
+                                    <span class="club"><span class="club-badge small" style="background:${c.color}">${c.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase()}</span> ${c.name}</span>
+                                    <span class="stat">${c.won}</span>
+                                    <span class="stat">${c.draw}</span>
+                                    <span class="stat">${c.lost}</span>
+                                    <span class="stat">${c.gf-c.ga}</span>
+                                    <span class="pts">${c.points}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div style="font-size:11px;color:#8FA396;">M = Menang, S = Seri, K = Kalah, SG = Selisih Gol, Pts = Poin.</div>
+                    </div>
+                `;
+            } else if (activeTab === "history") {
+                const history = state.history;
+                if (history.length === 0) {
+                    tabContent = `<div class="card"><div class="text-sm text-muted">Riwayat musim akan muncul di sini setelah musim pertamamu selesai.</div></div>`;
+                } else {
+                    tabContent = `
+                        <div class="space-y-3">
+                            ${[...history].reverse().map(h => `
+                                <div class="card">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-semibold text-bone">Musim ${h.season}</span>
+                                        <span class="text-xs text-muted">Peringkat ${h.rank}/${h.totalClubs}</span>
+                                    </div>
+                                    <div class="text-xs text-muted mb-2">${h.club}</div>
+                                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:0.75rem;margin-bottom:6px;">
+                                        <div><div class="font-semibold text-bone">${h.apps}</div><div class="text-muted">Main</div></div>
+                                        <div><div class="font-semibold text-bone">${h.goals}</div><div class="text-muted">Gol</div></div>
+                                        <div><div class="font-semibold text-bone">${h.assists}</div><div class="text-muted">Assist</div></div>
+                                        <div><div class="font-semibold text-bone">${h.avgRating || '-'}</div><div class="text-muted">Rating</div></div>
+                                    </div>
+                                    ${h.trophies.length > 0 ? `<div class="trophy-list-mini">${h.trophies.map(t => `<span class="trophy-tag"><i class="fas fa-trophy"></i> ${t}</span>`).join('')}</div>` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+            }
+
+            const navHtml = `
+                <div class="bottom-nav">
+                    <button class="${activeTab==='dashboard'?'active':''}" data-tab="dashboard"><i class="fas fa-home"></i> Beranda</button>
+                    <button class="${activeTab==='profile'?'active':''}" data-tab="profile"><i class="fas fa-user"></i> Profil</button>
+                    <button class="${activeTab==='table'?'active':''}" data-tab="table"><i class="fas fa-list-ul"></i> Klasemen</button>
+                    <button class="${activeTab==='history'?'active':''}" data-tab="history"><i class="fas fa-history"></i> Riwayat</button>
+                </div>
+            `;
+
+            return `
+                ${headerHtml}
+                <div class="scroll-area" style="padding:16px 16px 8px;">
+                    ${tabContent}
+                </div>
+                ${navHtml}
+            `;
+        }
+
+        function attachMainEvents() {
+            document.querySelectorAll('.train-btn').forEach(el => {
+                el.addEventListener('click', () => {
+                    const attr = el.dataset.attr;
+                    selectedTraining = (selectedTraining === attr) ? null : attr;
+                    renderApp();
+                });
+            });
+
+            const playBtn = document.getElementById('play-match');
+            if (playBtn) {
+                playBtn.addEventListener('click', () => {
+                    if (!appState || appState.pendingReport) return;
+                    const { newState, report } = resolveWeek(appState, selectedTraining);
+                    selectedTraining = null;
+                    setState({ ...newState, pendingReport: report });
+                });
+            }
+
+            document.querySelectorAll('.bottom-nav button').forEach(el => {
+                el.addEventListener('click', () => {
+                    activeTab = el.dataset.tab;
+                    renderApp();
+                });
+            });
+
+            const resetBtn = document.getElementById('reset-career');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                    if (resetArmed) {
+                        clearGame();
+                        appState = null;
+                        resetArmed = false;
+                        renderApp();
+                    } else {
+                        resetArmed = true;
+                        renderApp();
+                    }
+                });
+            }
+        }
+
+        // === MODAL ===
+        function renderModal(report) {
+            return `
+                <div class="modal-overlay" id="modal-overlay">
+                    <div class="modal-box">
+                        <div class="head">
+                            <div class="sub">${report.isHome ? 'Kandang' : 'Tandang'} vs ${report.opponent}</div>
+                            <div class="score">${report.golUser} <span>—</span> ${report.golOpp}</div>
+                        </div>
+                        <div class="body">
+                            ${report.injured ? `
+                                <div class="flex items-start gap-2 text-sm text-crimson"><i class="fas fa-exclamation-triangle" style="margin-top:2px;"></i><span>Kamu absen pekan ini karena kelelahan. Tim tetap bertanding tanpamu.</span></div>
+                            ` : `
+                                <div class="row">
+                                    <span class="text-muted">Performa Pribadi</span>
+                                    <span class="rating ${report.rating >= 7.5 ? 'good' : 'normal'}">${report.rating}</span>
+                                </div>
+                                <div class="stat"><span>⚽ ${report.goals} Gol</span><span>🅰️ ${report.assists} Assist</span></div>
+                                ${report.motm ? `<div class="motm"><i class="fas fa-award"></i> Man of the Match!</div>` : ''}
+                                ${report.clean ? `<div class="clean">Clean sheet untuk tim.</div>` : ''}
+                            `}
+                            <div class="msg">${report.trainingMsg}</div>
+                            <button class="btn-primary" id="dismiss-modal">Lanjutkan</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachModalEvents() {
+            const overlay = document.getElementById('modal-overlay');
+            if (overlay) {
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) handleDismissReport();
+                });
+            }
+            const dismissBtn = document.getElementById('dismiss-modal');
+            if (dismissBtn) {
+                dismissBtn.addEventListener('click', handleDismissReport);
+            }
+        }
+
+        function handleDismissReport() {
+            if (!appState) return;
+            if (appState.week > 18) {
+                const summary = buildSeasonSummary(appState);
+                const offers = buildTransferOffers(appState, summary);
+                setState({ ...appState, pendingReport: null, pendingSummary: summary, pendingOffers: offers, phase: "seasonEnd" });
+            } else {
+                setState({ ...appState, pendingReport: null });
+            }
+        }
+
+        // === SEASON END ===
+        function renderSeasonEnd(state) {
+            const s = state.pendingSummary;
+            return `
+                <div class="season-end">
+                    <div class="content">
+                        <i class="fas fa-trophy" style="font-size:40px;color:#E0A93B;"></i>
+                        <div class="text-xs uppercase tracking-widest mt-3 text-muted">Musim ${state.season} Berakhir</div>
+                        <div class="font-score text-3xl font-bold text-bone">Peringkat ${s.rank} dari ${s.totalClubs}</div>
+                        <div class="text-sm text-muted">Juara liga: ${s.champion}</div>
+
+                        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px;width:100%;max-width:300px;">
+                            <div><div class="font-score text-2xl font-bold text-bone">${s.seasonStats.apps}</div><div style="font-size:10px;color:#8FA396;">Main</div></div>
+                            <div><div class="font-score text-2xl font-bold text-bone">${s.seasonStats.goals}</div><div style="font-size:10px;color:#8FA396;">Gol</div></div>
+                            <div><div class="font-score text-2xl font-bold text-bone">${s.avgRating || '-'}</div><div style="font-size:10px;color:#8FA396;">Rating</div></div>
+                        </div>
+
+                        ${s.trophies.length > 0 ? `
+                            <div class="trophy-list">
+                                ${s.trophies.map(t => `
+                                    <div class="trophy-item"><i class="fas fa-trophy" style="color:#E0A93B;"></i> <span class="text-bone">${t}</span></div>
+                                `).join('')}
+                            </div>
+                        ` : `<div class="mt-6 text-sm text-muted">Tidak ada trofi musim ini. Coba lagi musim depan!</div>`}
+
+                        <button class="btn-primary" id="season-continue" style="margin-top:auto;"><i class="fas fa-arrow-right-arrow-left"></i> Lanjutkan ke Bursa Transfer</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachSeasonEndEvents() {
+            document.getElementById('season-continue')?.addEventListener('click', () => {
+                setState({ ...appState, phase: "transferWindow" });
+            });
+        }
+
+        // === TRANSFER WINDOW ===
+        function renderTransferWindow(state) {
+            const p = state.player;
+            const canRetire = p.age >= 33;
+            const forceRetire = p.age >= 39;
+            const offers = state.pendingOffers || [];
+            const club = state.league.clubs.find(c => c.name === p.club);
+
+            let optionsHtml = '';
+            if (!forceRetire) {
+                optionsHtml += `
+                    <div class="transfer-option" data-choice="stay">
+                        <div class="club-badge" style="background:${club.color}">${club.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase()}</div>
+                        <div class="info">
+                            <div class="name">Tetap di ${p.club}</div>
+                            <div class="sub">Perpanjang kontrak, gaji naik sedikit</div>
+                        </div>
+                        <i class="fas fa-chevron-right text-muted"></i>
+                    </div>
+                `;
+                offers.forEach(o => {
+                    optionsHtml += `
+                        <div class="transfer-option" data-choice="${o.name}">
+                            <div class="club-badge" style="background:${o.color}">${o.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase()}</div>
+                            <div class="info">
+                                <div class="name">${o.name}</div>
+                                <div class="sub">Gaji ${fmtNum(o.wage)}K/pekan • Kontrak ${o.years} th</div>
+                                <div class="star-row">${Array.from({length:5},(_,i)=>`<i class="fas fa-star ${i<starsFor(o.strength)?'filled':''}"></i>`).join('')}</div>
+                            </div>
+                            <i class="fas fa-chevron-right text-muted"></i>
+                        </div>
+                    `;
+                });
+            }
+            if (canRetire) {
+                optionsHtml += `
+                    <div class="transfer-option retire" data-choice="retire">
+                        <div style="width:36px;height:36px;background:#DD5142;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-fire" style="color:#fff;"></i></div>
+                        <div class="info">
+                            <div class="name">${forceRetire ? 'Pensiun (wajib)' : 'Pensiun Dini'}</div>
+                            <div class="sub">Akhiri karier dan lihat ringkasan akhir</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="transfer-screen">
+                    <div class="header">
+                        <div class="sub">Bursa Transfer</div>
+                        <h2>Pilih Masa Depanmu</h2>
+                        <p>Usia ${p.age} tahun • Klub saat ini: ${p.club}</p>
+                    </div>
+                    <div class="flex-1" style="overflow-y:auto;">
+                        ${optionsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachTransferEvents() {
+            document.querySelectorAll('.transfer-option').forEach(el => {
+                el.addEventListener('click', () => {
+                    const choice = el.dataset.choice;
+                    if (choice === 'retire') {
+                        handleOffSeasonChoice('retire');
+                    } else if (choice === 'stay') {
+                        handleOffSeasonChoice('stay');
+                    } else {
+                        const offer = appState.pendingOffers.find(o => o.name === choice);
+                        if (offer) handleOffSeasonChoice(offer);
+                    }
+                });
+            });
+        }
+
+        function handleOffSeasonChoice(choice) {
+            if (!appState || !appState.pendingSummary) return;
+            const newState = applyOffSeasonChoice(appState, appState.pendingSummary, choice);
+            if (newState.phase === "retired") {
+                setState(newState);
+            } else {
+                activeTab = "dashboard";
+                setState(newState);
+            }
+        }
+
+        // === RETIRED ===
+        function renderRetired(state) {
+            const p = state.player;
+            const cs = p.careerStats;
+            const avg = cs.apps ? round1(cs.ratingSum / cs.apps) : 0;
+            const titles = state.history.filter(h => h.trophies.some(t => t.includes('Juara Liga'))).length;
+
+            return `
+                <div class="retired-screen">
+                    <div class="content">
+                        <i class="fas fa-sparkles" style="font-size:36px;color:#E0A93B;"></i>
+                        <div class="text-xs uppercase tracking-widest mt-3 text-muted">Karier Berakhir</div>
+                        <h1 class="font-score text-3xl font-bold text-bone">${p.name}</h1>
+                        <p class="text-sm text-muted">${p.nation} • ${POSITION_LABEL[p.position]} • Pensiun di usia ${p.age}</p>
+
+                        <div class="stats-grid">
+                            <div class="stat-card"><div class="num">${cs.apps}</div><div class="label">Total Main</div></div>
+                            <div class="stat-card"><div class="num">${cs.goals}</div><div class="label">Total Gol</div></div>
+                            <div class="stat-card"><div class="num">${cs.assists}</div><div class="label">Total Assist</div></div>
+                            <div class="stat-card"><div class="num">${titles}</div><div class="label">Gelar Liga</div></div>
+                        </div>
+                        <div class="text-sm text-muted mt-4">Rating rata-rata karier: <span class="text-bone">${avg || '-'}</span></div>
+                        <div class="text-sm text-muted">Overall puncak: <span class="text-bone">${p.overall}</span></div>
+
+                        <button class="btn-primary" id="new-career" style="margin-top:24px;"><i class="fas fa-undo"></i> Mulai Karier Baru</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachRetiredEvents() {
+            document.getElementById('new-career')?.addEventListener('click', () => {
+                clearGame();
+                appState = null;
+                resetArmed = false;
+                renderApp();
+            });
+        }
+
+        /* ==============================================================
+               INIT
+               ============================================================== */
+        (function init() {
+            const saved = loadGame();
+            if (saved) {
+                appState = saved;
+                activeTab = "dashboard";
+                renderApp();
+            } else {
+                appState = null;
+                renderApp();
+            }
+        })();
+    </script>
+</body>
+</html>
